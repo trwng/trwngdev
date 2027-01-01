@@ -112,13 +112,19 @@ const ME={
    {group:"employment",items:[
     {title:"georgia tech research institute (gtri), cipher lab",where:"research intern",when:"summer 2026",text:"one of 66 interns chosen from over 1,000 applicants. i worked with a team on project a.l.d.r.i.n., a low-power search-and-rescue robot that helps first responders in disasters."}]},
    {group:"high school",items:[
-    {title:"gwinnett asian american student association (gaasa)",where:"president",when:"2024 to now",text:"a 501(c)(3) nonprofit with 21+ chapters and over 2,000 members. we've grown event attendance by 90% and raised more than $8k for initiatives that support asian american students."},
+    {title:"gwinnett asian american student association (gaasa)",where:"president",when:"2024 to now",text:"a 501(c)(3) nonprofit with 21+ chapters and over 2,000 members. we've raised more than $8k for initiatives that support asian american students.",photos:[
+      {photo:"photos/gaasa-field-day.jpg",size:[1170,850],caption:"gaasa at field day",alt:"a big group of students posing outside in the sun"},
+      {photo:"photos/gaasa-winter-celebration.jpg",size:[1300,780],caption:"gaasa x asa at winter celebration",alt:"students posing together in front of snowy holiday backdrops"},
+      {photo:"photos/gaasa-summer-picnic.jpg",size:[1170,727],caption:"gaasa's summer picnic",alt:"students gathered on the grass near blue tents"}]},
     {title:"xstem",where:"founder and president",when:"2024 to now",text:"free, hands-on stem workshops for kids, run with 3+ gwinnett libraries. our events and monthly newsletters have reached 300+ students and 150+ families."},
     {title:"gwinnett badminton",where:"founder and president",when:"2025 to now",text:"brings together 11 high school chapters. we've hosted events with 500+ total attendees, secured over $5k in supplies, and worked with sponsors."},
-    {title:"gsmst technology student association (tsa)",where:"executive officer (reporter) and team leader",when:"2023 to now",text:"i help lead a chapter of 200+ members. i grew our social media by 40% to 750 followers, mentored 20 students in cybersecurity and webmaster, and placed 3rd and 6th at state."},
-    {title:"gsmst computer science club",where:"vice president of communications",when:"2023 to now",text:"i handle communications for 130+ members. i grew our social media engagement by 60% and help organize workshops and competitions in algorithms, cybersecurity, and ai."},
-    {title:"gsmst girls who code",where:"vice president",when:"2024 to now",text:"we run free coding workshops and stem events at 6+ elementary schools across gwinnett, and have introduced 500+ students to programming and stem."},
-    {title:"georgia governor's honors program (ghp)",where:"electrical and computer engineering major",when:"summer 2025",text:"one of 13 students chosen statewide for this major. we spent four weeks building butler bot together."}]}
+    {title:"gsmst technology student association (tsa)",where:"executive officer (reporter) and team leader",when:"2023 to now",text:"i help lead a chapter of 200+ members. i grew our social media to 750 followers, mentored 20 students in cybersecurity and webmaster, and placed 3rd and 6th at state."},
+    {title:"gsmst computer science club",where:"vice president of communications",when:"2023 to now",text:"i handle communications and social media for a club of 130+ members, and help organize workshops and competitions in algorithms, cybersecurity, and ai."},
+    {title:"gsmst girls who code",where:"vice president",when:"2024 to now",text:"we run free coding workshops and stem events at 6+ elementary schools across gwinnett.",photos:[
+      {photo:"photos/gwc-robots.jpg",size:[390,260],caption:"girls who code",alt:"small rolling robots on a library carpet marked with numbered dots"},
+      {photo:"photos/gwc-worksheets.jpg",size:[475,288],caption:"girls who code",alt:"students drawing on worksheets with colored pencils"},
+      {photo:"photos/gwc-classroom.jpg",size:[340,228],caption:"girls who code",alt:"a student writing at her desk during a workshop"}]}
+   ]}
   ],
   awards:[
    // {title:'award name', where:'who gave it', when:'may 2026', text:'one line on what it was for.'},
@@ -213,11 +219,12 @@ const FACE=ME.photo?`<img src="${esc(ME.photo)}" alt="">`:'<svg viewBox="0 0 60 
 const links=ME.links.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join(''),mail=`<a href="mailto:${esc(ME.email)}">${esc(ME.email)}</a>`;
 $('#soc').innerHTML=links;$('#soc').querySelectorAll('a').forEach(a=>a.style.cssText='color:inherit;text-decoration:none;padding:6px 8px');
 $('#me').innerHTML=`<span class="face">${FACE}</span>${esc(ME.name)}`;
-const entries=a=>a.length?a.map(o=>`<div class="card proj"><h3>${esc(o.title)}</h3><p class="mut">${esc([o.where,o.when].filter(Boolean).join(', '))}</p>${o.text?`<p>${esc(o.text)}</p>`:''}</div>`).join(''):'<div class="card"><p>coming soon :)</p></div>';
+const shots=o=>o.photos?`<div class="shots">${o.photos.map(f=>`<button data-peek="photo${SHOTS.indexOf(f)}" aria-label="open photo: ${esc(f.caption)}"><img src="${esc(f.photo)}" alt="${esc(f.alt)}" loading="lazy"></button>`).join('')}</div>`:'';
+const entries=a=>a.length?a.map(o=>`<div class="card proj"><h3>${esc(o.title)}</h3><p class="mut">${esc([o.where,o.when].filter(Boolean).join(', '))}</p>${o.text?`<p>${esc(o.text)}</p>`:''}${shots(o)}</div>`).join(''):'<div class="card"><p>coming soon :)</p></div>';
 const APPS={
  about:['about me','#8a9a7b','<circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c.8-4.6 4-6 7.500-6s6.700 1.400 7.500 6"/>',()=>`<div class="mid"><div class="face">${FACE}</div><h2>${esc(ME.name)}</h2><div class="mut">${esc(ME.places)}</div><div class="links">${links}</div></div>${ME.showAbout?`<div class="card"><h3>hi, i'm ${esc(ME.name)}</h3>${ME.pops.reduce((h,o,i)=>h.replace(o.word,w=>`<button class="peek" data-peek="photo${i}">${w}</button>`),ME.about.map(p=>`<p>${esc(p)}</p>`).join(''))}</div>`:''}<div class="card">${ME.now?`<div class="mut">currently</div><p>${esc(ME.now)}</p>`:''}<div class="mut">email</div>${mail}</div>`],
  pins:['pins','#c8452b','<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',()=>'<h2>pins</h2><p class="mut">things i like looking at</p><div class="grid"></div>'],
- work:['projects','#38353c','<path d="M8 5v14l11-7z"/>',()=>`<h2>projects</h2><p class="mut">things i've helped build</p>${ME.projects.map(o=>`<div class="card proj"><h3>${esc(o.name)}</h3><p class="mut">${esc(o.where)}</p>${o.text.map(p=>`<p>${esc(p)}</p>`).join('')}${o.photos?`<div class="shots">${o.photos.map(f=>`<button data-peek="photo${SHOTS.indexOf(f)}" aria-label="open photo: ${esc(f.caption)}"><img src="${esc(f.photo)}" alt="${esc(f.alt)}" loading="lazy"></button>`).join('')}</div>`:''}<ul>${o.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}`],
+ work:['projects','#38353c','<path d="M8 5v14l11-7z"/>',()=>`<h2>projects</h2><p class="mut">things i've helped build</p>${ME.projects.map(o=>`<div class="card proj"><h3>${esc(o.name)}</h3><p class="mut">${esc(o.where)}</p>${o.text.map(p=>`<p>${esc(p)}</p>`).join('')}${shots(o)}<ul>${o.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}`],
  music:['in my rotation','#a6546a','<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>',()=>`<h2>in my rotation</h2><p class="mut">tap a record to go listen</p>${ME.tracks.map(([n,a,c,u])=>`<a class="trk" href="${esc(u)}" target="_blank" rel="noopener"><span class="disc" style="--c:${esc(c)}"></span><span><b>${esc(n)}</b><br><span class="mut">${esc(a)}</span></span></a>`).join('')}`],
  positions:['positions','#3f8f94','<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',()=>`<h2>positions</h2><p class="mut">teams and roles i've been part of</p>${ME.positions.map(g=>`<h3 class="grp">${esc(g.group)}</h3>${entries(g.items)}`).join('')}`],
  awards:['awards','#b0647c','<circle cx="12" cy="9" r="5"/><path d="M9 13.500 7.500 20l4.500-2.500 4.500 2.500-1.500-6.500"/>',()=>`<h2>awards</h2><p class="mut">things i'm grateful for</p>${entries(ME.awards)}`],
@@ -226,7 +233,7 @@ const APPS={
  settings:['settings','#7a7781','<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',()=>`<h2>settings</h2><div class="card"><h3>wallpaper</h3><p>${[['faded',.42],['soft',.16],['vivid',0]].map(([n,v])=>`<button class="pill" style="border:1px solid #0002" data-v="${v}">${n}</button>`).join(' ')}</p></div><div class="card"><h3>desk colour</h3><p>${[['paper','#fafaf8'],['blush','#f6e3dc'],['sky','#dfe9f1'],['butter','#f7edcd']].map(([n,v])=>`<button class="pill" style="border:1px solid #0002" data-g="${v}">${n}</button>`).join(' ')}</p></div>`]
 };
 /* windows that open from a word in the bio, with no folder of their own */
-const SHOTS=[...ME.pops,...ME.projects.flatMap(o=>o.photos||[])];
+const SHOTS=[...ME.pops,...[...ME.projects,...ME.positions.flatMap(g=>g.items)].flatMap(o=>o.photos||[])];
 SHOTS.forEach((o,i)=>APPS['photo'+i]=[o.caption,'','',()=>`<img src="${esc(o.photo)}" alt="${esc(o.alt)}" width="${o.size[0]}" height="${o.size[1]}">`]);
 const dock=$('#dock'),wins=$('#wins'),open={};let top=1;
 const bar=()=>{const k=Object.keys(open).filter(a=>!open[a].hidden).sort((a,b)=>open[b].style.zIndex-open[a].style.zIndex)[0];$('#app').textContent=k?APPS[k][0]:ME.name;dock.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.a==k))};
