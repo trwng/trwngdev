@@ -68,7 +68,7 @@ a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-off
 .win.photo{width:min(400px,calc(100% - 24px));height:auto;max-height:calc(100% - 84px)}.win.photo.full{width:100%;height:calc(100% - 34px);max-height:none}
 .photo .body{padding:0 12px 12px;display:flex}.photo img{display:block;width:100%;height:auto;max-height:calc(100dvh - 144px);object-fit:contain;border-radius:12px;margin:auto}.photo.full img{height:100%;max-height:none}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}.shots button{aspect-ratio:1;border-radius:12px;overflow:hidden}.shots img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}.shots button:hover img{transform:scale(1.06)}
-.proj h3{font-size:19px;margin:0}.proj ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}.proj li{background:#f3f1f0;border-radius:99px;padding:4px 11px;font-size:13px}
+.body .grp{font-size:20px;margin:22px 0 10px}.proj h3{line-height:1.3}.proj h3{font-size:19px;margin:0}.proj ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}.proj li{background:#f3f1f0;border-radius:99px;padding:4px 11px;font-size:13px}
 .mid{text-align:center}.mid .face{width:112px;height:112px;margin:4px auto}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 18px}.links a,.pill{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:10px 16px;font-size:15px}
 .links a:hover,.pill:hover,.pill[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -108,8 +108,17 @@ const ME={
   now:'finishing up senior year', // leave as '' to hide the "currently" line
   folders:['about','work','positions','awards'], // folders on the desktop, in order. hidden ones you can add back: 'notes', 'contact', 'pins', 'music', 'settings'
   // to add one, copy the example line, remove the // in front, and fill it in. newest first
-  positions:[
-   // {title:'your role', where:'the club, team or job', when:'aug 2025 to now', text:'one line on what you did.'},
+  positions:[ // title is the place, where is your role
+   {group:"employment",items:[
+    {title:"georgia tech research institute (gtri), cipher lab",where:"research intern",when:"summer 2026",text:"one of 66 interns chosen from over 1,000 applicants. i worked with a team on project a.l.d.r.i.n., a low-power search-and-rescue robot that helps first responders in disasters."}]},
+   {group:"high school",items:[
+    {title:"gwinnett asian american student association (gaasa)",where:"president",when:"2024 to now",text:"a 501(c)(3) nonprofit with 21+ chapters and over 2,000 members. we've grown event attendance by 90% and raised more than $8k for initiatives that support asian american students."},
+    {title:"xstem",where:"founder and president",when:"2024 to now",text:"free, hands-on stem workshops for kids, run with 3+ gwinnett libraries. our events and monthly newsletters have reached 300+ students and 150+ families."},
+    {title:"gwinnett badminton",where:"founder and president",when:"2025 to now",text:"brings together 11 high school chapters. we've hosted events with 500+ total attendees, secured over $5k in supplies, and worked with sponsors."},
+    {title:"gsmst technology student association (tsa)",where:"executive officer (reporter) and team leader",when:"2023 to now",text:"i help lead a chapter of 200+ members. i grew our social media by 40% to 750 followers, mentored 20 students in cybersecurity and webmaster, and placed 3rd and 6th at state."},
+    {title:"gsmst computer science club",where:"vice president of communications",when:"2023 to now",text:"i handle communications for 130+ members. i grew our social media engagement by 60% and help organize workshops and competitions in algorithms, cybersecurity, and ai."},
+    {title:"gsmst girls who code",where:"vice president",when:"2024 to now",text:"we run free coding workshops and stem events at 6+ elementary schools across gwinnett, and have introduced 500+ students to programming and stem."},
+    {title:"georgia governor's honors program (ghp)",where:"electrical and computer engineering major",when:"summer 2025",text:"one of 13 students chosen statewide for this major. we spent four weeks building butler bot together."}]}
   ],
   awards:[
    // {title:'award name', where:'who gave it', when:'may 2026', text:'one line on what it was for.'},
@@ -210,7 +219,7 @@ const APPS={
  pins:['pins','#c8452b','<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',()=>'<h2>pins</h2><p class="mut">things i like looking at</p><div class="grid"></div>'],
  work:['projects','#38353c','<path d="M8 5v14l11-7z"/>',()=>`<h2>projects</h2><p class="mut">things i've helped build</p>${ME.projects.map(o=>`<div class="card proj"><h3>${esc(o.name)}</h3><p class="mut">${esc(o.where)}</p>${o.text.map(p=>`<p>${esc(p)}</p>`).join('')}${o.photos?`<div class="shots">${o.photos.map(f=>`<button data-peek="photo${SHOTS.indexOf(f)}" aria-label="open photo: ${esc(f.caption)}"><img src="${esc(f.photo)}" alt="${esc(f.alt)}" loading="lazy"></button>`).join('')}</div>`:''}<ul>${o.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}`],
  music:['in my rotation','#a6546a','<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>',()=>`<h2>in my rotation</h2><p class="mut">tap a record to go listen</p>${ME.tracks.map(([n,a,c,u])=>`<a class="trk" href="${esc(u)}" target="_blank" rel="noopener"><span class="disc" style="--c:${esc(c)}"></span><span><b>${esc(n)}</b><br><span class="mut">${esc(a)}</span></span></a>`).join('')}`],
- positions:['positions','#3f8f94','<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',()=>`<h2>positions</h2><p class="mut">teams and roles i've been part of</p>${entries(ME.positions)}`],
+ positions:['positions','#3f8f94','<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',()=>`<h2>positions</h2><p class="mut">teams and roles i've been part of</p>${ME.positions.map(g=>`<h3 class="grp">${esc(g.group)}</h3>${entries(g.items)}`).join('')}`],
  awards:['awards','#b0647c','<circle cx="12" cy="9" r="5"/><path d="M9 13.500 7.500 20l4.500-2.500 4.500 2.500-1.500-6.500"/>',()=>`<h2>awards</h2><p class="mut">things i'm grateful for</p>${entries(ME.awards)}`],
  notes:['notes','#d9a441','<path d="M5 4h14v16H5zM8.500 9h7M8.500 13h7M8.500 17h4"/>',()=>`<h2>notes</h2><p class="mut">things worth reading</p>${ME.notes.map(([t,d,u,f])=>`<a class="card read" href="${esc(u)}" target="_blank" rel="noopener"><h3>${esc(t)}</h3><p>${esc(d)}</p><p class="mut">${esc(f)} ↗</p></a>`).join('')}`],
  contact:['contact','#5b7fa6','<path d="M3.500 6h17v12h-17zM4 7l8 6 8-6"/>',()=>`<h2>say hi</h2><div class="card"><p>the best way to reach me is email.</p><p>${mail}</p><button class="pill" data-copy style="background:#f3f1f0;color:#1b1a1d">copy address</button></div><div class="links" style="justify-content:start">${links}</div>`],
