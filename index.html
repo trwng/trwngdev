@@ -7,7 +7,7 @@
 <meta property="og:type" content="profile"><meta property="og:title" content="tara wang"><meta property="og:description" content="tara wang is a high school senior in georgia who builds robots and hopes to study computer and electrical engineering. see her projects, photos, notes, and her cat mimi.">
 <meta property="og:url" content="https://trwng.dev/"><meta property="og:image" content="https://trwng.dev/tara.jpg"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Tara Wang", "url": "https://trwng.dev/", "image": "https://trwng.dev/tara.jpg", "description": "tara wang is a high school senior in georgia who builds robots and hopes to study computer and electrical engineering. see her projects, photos, notes, and her cat mimi.", "sameAs": ["https://www.linkedin.com/in/tara-wang/", "https://github.com/trwng"]}}</script>
-<meta name="claude:search" content="A personal website set on a 3D desk. The cursor tilts the scene, and scrolling flies the camera into a laptop screen that becomes a working desktop with a scrapbook wallpaper, desktop folders that open draggable windows for about, pins, projects, music, notes and contact. Also known as an interactive 3D portfolio.">
+<meta name="claude:search" content="A personal website set on a 3D desk. The cursor tilts the scene, and scrolling flies the camera into a laptop screen that becomes a working desktop with a scrapbook wallpaper, desktop folders that open draggable windows for about, projects, positions, awards, notes and contact. Also known as an interactive 3D portfolio.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Homemade+Apple&family=Old+Standard+TT&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ground:#fafaf8;--ink:#1b1a1d;--soft:#66636b;--accent:#c8452b;--veil:.16}
@@ -106,6 +106,14 @@ const ME={
    {word:'mimi',photo:'photos/mimi.jpg',size:[1057,1400],caption:'mimi',alt:'mimi, a ginger tabby cat, peeking out of a cabinet with her head tilted'}],
   about:["i'm a senior at the gwinnett school of mathematics, science, and technology, and i'm hoping to study computer and electrical engineering.", "outside of engineering, i have a sweet ginger cat named mimi! i also play the erhu, run, rock climb, and do judo. i'm always looking to learn something new.", "i'd love to connect, so feel free to say hi :)"],
   now:'finishing up senior year', // leave as '' to hide the "currently" line
+  folders:['about','work','positions','awards','notes','contact'], // folders on the desktop, in order. hidden ones you can add back: 'pins', 'music', 'settings'
+  // to add one, copy the example line, remove the // in front, and fill it in. newest first
+  positions:[
+   // {title:'your role', where:'the club, team or job', when:'aug 2025 to now', text:'one line on what you did.'},
+  ],
+  awards:[
+   // {title:'award name', where:'who gave it', when:'may 2026', text:'one line on what it was for.'},
+  ],
   projects:[ // name, where and when, paragraphs, tools
    {name:"project a.l.d.r.i.n.",where:"gtri cipher lab, july 2026",
     text:["a low-cost robot that searches disaster areas for survivors on its own, so first responders don't have to take the first risk. the name stands for autonomous low-swap drone for rescue, identification, and navigation.",
@@ -196,11 +204,14 @@ const FACE=ME.photo?`<img src="${esc(ME.photo)}" alt="">`:'<svg viewBox="0 0 60 
 const links=ME.links.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join(''),mail=`<a href="mailto:${esc(ME.email)}">${esc(ME.email)}</a>`;
 $('#soc').innerHTML=links;$('#soc').querySelectorAll('a').forEach(a=>a.style.cssText='color:inherit;text-decoration:none;padding:6px 8px');
 $('#me').innerHTML=`<span class="face">${FACE}</span>${esc(ME.name)}`;
+const entries=a=>a.length?a.map(o=>`<div class="card proj"><h3>${esc(o.title)}</h3><p class="mut">${esc([o.where,o.when].filter(Boolean).join(', '))}</p>${o.text?`<p>${esc(o.text)}</p>`:''}</div>`).join(''):'<div class="card"><p>coming soon :)</p></div>';
 const APPS={
  about:['about me','#8a9a7b','<circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c.8-4.6 4-6 7.500-6s6.700 1.400 7.500 6"/>',()=>`<div class="mid"><div class="face">${FACE}</div><h2>${esc(ME.name)}</h2><div class="mut">${esc(ME.places)}</div><div class="links">${links}</div></div>${ME.showAbout?`<div class="card"><h3>hi, i'm ${esc(ME.name)}</h3>${ME.pops.reduce((h,o,i)=>h.replace(o.word,w=>`<button class="peek" data-peek="photo${i}">${w}</button>`),ME.about.map(p=>`<p>${esc(p)}</p>`).join(''))}</div>`:''}<div class="card">${ME.now?`<div class="mut">currently</div><p>${esc(ME.now)}</p>`:''}<div class="mut">email</div>${mail}</div>`],
  pins:['pins','#c8452b','<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',()=>'<h2>pins</h2><p class="mut">things i like looking at</p><div class="grid"></div>'],
  work:['projects','#38353c','<path d="M8 5v14l11-7z"/>',()=>`<h2>projects</h2><p class="mut">things i've helped build</p>${ME.projects.map(o=>`<div class="card proj"><h3>${esc(o.name)}</h3><p class="mut">${esc(o.where)}</p>${o.text.map(p=>`<p>${esc(p)}</p>`).join('')}${o.photos?`<div class="shots">${o.photos.map(f=>`<button data-peek="photo${SHOTS.indexOf(f)}" aria-label="open photo: ${esc(f.caption)}"><img src="${esc(f.photo)}" alt="${esc(f.alt)}" loading="lazy"></button>`).join('')}</div>`:''}<ul>${o.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}`],
  music:['in my rotation','#a6546a','<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>',()=>`<h2>in my rotation</h2><p class="mut">tap a record to go listen</p>${ME.tracks.map(([n,a,c,u])=>`<a class="trk" href="${esc(u)}" target="_blank" rel="noopener"><span class="disc" style="--c:${esc(c)}"></span><span><b>${esc(n)}</b><br><span class="mut">${esc(a)}</span></span></a>`).join('')}`],
+ positions:['positions','#3f8f94','<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',()=>`<h2>positions</h2><p class="mut">teams and roles i've been part of</p>${entries(ME.positions)}`],
+ awards:['awards','#b0647c','<circle cx="12" cy="9" r="5"/><path d="M9 13.500 7.500 20l4.500-2.500 4.500 2.500-1.500-6.500"/>',()=>`<h2>awards</h2><p class="mut">things i'm grateful for</p>${entries(ME.awards)}`],
  notes:['notes','#d9a441','<path d="M5 4h14v16H5zM8.500 9h7M8.500 13h7M8.500 17h4"/>',()=>`<h2>notes</h2><p class="mut">things worth reading</p>${ME.notes.map(([t,d,u,f])=>`<a class="card read" href="${esc(u)}" target="_blank" rel="noopener"><h3>${esc(t)}</h3><p>${esc(d)}</p><p class="mut">${esc(f)} ↗</p></a>`).join('')}`],
  contact:['contact','#5b7fa6','<path d="M3.500 6h17v12h-17zM4 7l8 6 8-6"/>',()=>`<h2>say hi</h2><div class="card"><p>the best way to reach me is email.</p><p>${mail}</p><button class="pill" data-copy style="background:#f3f1f0;color:#1b1a1d">copy address</button></div><div class="links" style="justify-content:start">${links}</div>`],
  settings:['settings','#7a7781','<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',()=>`<h2>settings</h2><div class="card"><h3>wallpaper</h3><p>${[['faded',.42],['soft',.16],['vivid',0]].map(([n,v])=>`<button class="pill" style="border:1px solid #0002" data-v="${v}">${n}</button>`).join(' ')}</p></div><div class="card"><h3>desk colour</h3><p>${[['paper','#fafaf8'],['blush','#f6e3dc'],['sky','#dfe9f1'],['butter','#f7edcd']].map(([n,v])=>`<button class="pill" style="border:1px solid #0002" data-g="${v}">${n}</button>`).join(' ')}</p></div>`]
@@ -224,7 +235,7 @@ function show(k,from){if(open[k]){open[k].hidden=false;return front(open[k])}
   else if(d.v)document.documentElement.style.setProperty('--veil',d.v);else if(d.g)document.documentElement.style.setProperty('--ground',d.g);
   else if('peek'in d)show(d.peek,k);else if('copy'in d)navigator.clipboard.writeText(ME.email).then(()=>b.textContent='copied',()=>b.textContent='select the address above')});
  front(w)}
-for(const k in APPS){const [n,c,ic]=APPS[k];if(!ic)continue;
+for(const k of ME.folders){const [n,c,ic]=APPS[k];
  const b=el('button',`<svg viewBox="0 0 76 62" aria-hidden="true"><path d="M4 12a6 6 0 0 1 6-6h17a6 6 0 0 1 4.500 2l4 4.500H66a6 6 0 0 1 6 6V50H4z" fill="${c}"/><path d="M4 12a6 6 0 0 1 6-6h17a6 6 0 0 1 4.500 2l4 4.500H66a6 6 0 0 1 6 6V50H4z" fill="#0003"/><rect x="9" y="15" width="58" height="20" rx="3" fill="#fffdf8"/><rect x="3" y="20" width="70" height="38" rx="6" fill="${c}"/><rect x="3" y="20" width="70" height="38" rx="6" fill="#ffffff24"/><path d="M8 21h60" stroke="#fff8" stroke-width="1.500"/><g transform="translate(26 27)" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round">${ic}</g></svg><span>${n}</span>`);
  b.dataset.a=k;let x=0,y=0,slid=false;
  b.onclick=()=>{if(!slid)show(k);slid=false};
