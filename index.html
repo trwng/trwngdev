@@ -358,7 +358,7 @@ function device(ph){if(dev&&ph==phone)return;if(dev)scene.remove(dev);dev=thing(
 /* layout + camera */
 let W,H,home,look,ht=Math.tan(12*Math.PI/180);
 function size(){const w=stage.clientWidth,h=stage.clientHeight;if(w==W&&h==H)return;W=w;H=h;ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();device(W<600&&W<H);$('#hint').textContent=phone?'tap the phone or swipe to step inside ↓':'click the laptop or scroll to step inside ↓';
- const need=phone?7.8:17,d=Math.max(need/2/(ht*cam.aspect),(phone?15:14.5)/2/ht)+3;look=new T.Vector3(0,phone?4:2.1,0); /* bigger numbers = further away */const el=phone?.3:.29;home=new T.Vector3(0,look.y+Math.sin(el)*d,Math.cos(el)*d)}
+ const need=phone?9.2:22.5,d=Math.max(need/2/(ht*cam.aspect),(phone?18:19)/2/ht)+3;look=new T.Vector3(0,phone?4.2:2.7,0); /* bigger numbers = further away */const el=phone?.3:.29;home=new T.Vector3(0,look.y+Math.sin(el)*d,Math.cos(el)*d)}
 const mouse={x:0,y:0,tx:0,ty:0},ray=new T.Raycaster,v2=new T.Vector2,a=new T.Vector3,b=new T.Vector3,q1=new T.Quaternion,q2=new T.Quaternion,mm=new T.Matrix4,up=new T.Vector3(0,1,0);
 const hit=e=>{const r=stage.getBoundingClientRect();v2.set((e.clientX-r.left)/W*2-1,1-(e.clientY-r.top)/H*2);ray.setFromCamera(v2,cam);const h=ray.intersectObject(dev,true).find(i=>i.object.material.map!==blobT);let o=h&&h.object;while(o&&!o.userData.k)o=o.parent;return o};
 addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1;if(!inside)stage.style.cursor=hit(e)?'pointer':''},{passive:true});
