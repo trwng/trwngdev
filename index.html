@@ -68,7 +68,7 @@ a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-off
 .win.photo{width:min(400px,calc(100% - 24px));height:auto;max-height:calc(100% - 84px)}.win.photo.full{width:100%;height:calc(100% - 34px);max-height:none}
 .photo .body{padding:0 12px 12px;display:flex}.photo img{display:block;width:100%;height:auto;max-height:calc(100dvh - 144px);object-fit:contain;border-radius:12px;margin:auto}.photo.full img{height:100%;max-height:none}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}.shots button{aspect-ratio:1;border-radius:12px;overflow:hidden}.shots img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}.shots button:hover img{transform:scale(1.06)}
-.body .grp{font-size:20px;margin:22px 0 10px}.proj h3{line-height:1.3}.proj h3{font-size:19px;margin:0}.proj ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}.proj li{background:#f3f1f0;border-radius:99px;padding:4px 11px;font-size:13px}
+.body .grp{font-size:20px;margin:22px 0 10px}.proj h3{line-height:1.3}.proj h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}.proj h3 a:hover{color:var(--accent)}.proj h3{font-size:19px;margin:0}.proj ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}.proj li{background:#f3f1f0;border-radius:99px;padding:4px 11px;font-size:13px}
 .mid{text-align:center}.mid .face{width:112px;height:112px;margin:4px auto}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 18px}.links a,.pill{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;border-radius:99px;padding:10px 16px;font-size:15px}
 .links a:hover,.pill:hover,.pill[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -108,16 +108,19 @@ const ME={
   now:'finishing up senior year', // leave as '' to hide the "currently" line
   folders:['about','work','positions','awards'], // folders on the desktop, in order. hidden ones you can add back: 'notes', 'contact', 'pins', 'music', 'settings'
   // to add one, copy the example line, remove the // in front, and fill it in. newest first
-  positions:[ // title is the place, where is your role
+  positions:[ // title is the place, where is your role. add link:"https://..." to make the title clickable
    {group:"employment",items:[
     {title:"georgia tech research institute (gtri), cipher lab",where:"research intern",when:"summer 2026",text:"one of 66 interns chosen from over 1,000 applicants. i worked with a team on project a.l.d.r.i.n., a low-power search-and-rescue robot that helps first responders in disasters."}]},
    {group:"high school",items:[
-    {title:"gwinnett asian american student association (gaasa)",where:"president",when:"2024 to now",text:"a 501(c)(3) nonprofit with 21+ chapters and over 2,000 members. we've raised more than $8k for initiatives that support asian american students.",photos:[
+    {title:"gwinnett asian american student association (gaasa)",link:"https://gwinnettaasa.org/",where:"president",when:"2024 to now",text:"a 501(c)(3) nonprofit with 21+ chapters and over 2,000 members. we've raised more than $8k for initiatives that support asian american students.",photos:[
       {photo:"photos/gaasa-field-day.jpg",size:[1170,850],caption:"gaasa at field day",alt:"a big group of students posing outside in the sun"},
       {photo:"photos/gaasa-winter-celebration.jpg",size:[1300,780],caption:"gaasa x asa at winter celebration",alt:"students posing together in front of snowy holiday backdrops"},
       {photo:"photos/gaasa-summer-picnic.jpg",size:[1170,727],caption:"gaasa's summer picnic",alt:"students gathered on the grass near blue tents"}]},
     {title:"xstem",where:"founder and president",when:"2024 to now",text:"free, hands-on stem workshops for kids, run with 3+ gwinnett libraries. our events and monthly newsletters have reached 300+ students and 150+ families."},
-    {title:"gwinnett badminton",where:"founder and president",when:"2025 to now",text:"brings together 11 high school chapters. we've hosted events with 500+ total attendees, secured over $5k in supplies, and worked with sponsors."},
+    {title:"gwinnett badminton",where:"founder and president",when:"2025 to now",text:"brings together 11 high school chapters. we've hosted events with 500+ total attendees, secured over $5k in supplies, and worked with sponsors.",photos:[
+      {photo:"photos/badminton-group.jpg",size:[1170,743],caption:"gwinnett badminton",alt:"players sitting together by the courts, holding up joy badminton bags"},
+      {photo:"photos/badminton-match.jpg",size:[1170,814],caption:"gwinnett badminton",alt:"a player ready with his racket while people watch from the side of the court"},
+      {photo:"photos/badminton-net.jpg",size:[1170,776],caption:"gwinnett badminton",alt:"players touching rackets over the net"}]},
     {title:"gsmst technology student association (tsa)",where:"executive officer (reporter) and team leader",when:"2023 to now",text:"i help lead a chapter of 200+ members. i grew our social media to 750 followers, mentored 20 students in cybersecurity and webmaster, and placed 3rd and 6th at state."},
     {title:"gsmst computer science club",where:"vice president of communications",when:"2023 to now",text:"i handle communications and social media for a club of 130+ members, and help organize workshops and competitions in algorithms, cybersecurity, and ai."},
     {title:"gsmst girls who code",where:"vice president",when:"2024 to now",text:"we run free coding workshops and stem events at 6+ elementary schools across gwinnett.",photos:[
@@ -220,7 +223,7 @@ const links=ME.links.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join(''),
 $('#soc').innerHTML=links;$('#soc').querySelectorAll('a').forEach(a=>a.style.cssText='color:inherit;text-decoration:none;padding:6px 8px');
 $('#me').innerHTML=`<span class="face">${FACE}</span>${esc(ME.name)}`;
 const shots=o=>o.photos?`<div class="shots">${o.photos.map(f=>`<button data-peek="photo${SHOTS.indexOf(f)}" aria-label="open photo: ${esc(f.caption)}"><img src="${esc(f.photo)}" alt="${esc(f.alt)}" loading="lazy"></button>`).join('')}</div>`:'';
-const entries=a=>a.length?a.map(o=>`<div class="card proj"><h3>${esc(o.title)}</h3><p class="mut">${esc([o.where,o.when].filter(Boolean).join(', '))}</p>${o.text?`<p>${esc(o.text)}</p>`:''}${shots(o)}</div>`).join(''):'<div class="card"><p>coming soon :)</p></div>';
+const entries=a=>a.length?a.map(o=>`<div class="card proj"><h3>${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.title)} ↗</a>`:esc(o.title)}</h3><p class="mut">${esc([o.where,o.when].filter(Boolean).join(', '))}</p>${o.text?`<p>${esc(o.text)}</p>`:''}${shots(o)}</div>`).join(''):'<div class="card"><p>coming soon :)</p></div>';
 const APPS={
  about:['about me','#8a9a7b','<circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c.8-4.6 4-6 7.500-6s6.700 1.400 7.500 6"/>',()=>`<div class="mid"><div class="face">${FACE}</div><h2>${esc(ME.name)}</h2><div class="mut">${esc(ME.places)}</div><div class="links">${links}</div></div>${ME.showAbout?`<div class="card"><h3>hi, i'm ${esc(ME.name)}</h3>${ME.pops.reduce((h,o,i)=>h.replace(o.word,w=>`<button class="peek" data-peek="photo${i}">${w}</button>`),ME.about.map(p=>`<p>${esc(p)}</p>`).join(''))}</div>`:''}<div class="card">${ME.now?`<div class="mut">currently</div><p>${esc(ME.now)}</p>`:''}<div class="mut">email</div>${mail}</div>`],
  pins:['pins','#c8452b','<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',()=>'<h2>pins</h2><p class="mut">things i like looking at</p><div class="grid"></div>'],
